@@ -1,0 +1,16 @@
+name: Build Windows Custom Client
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    uses: ./.github/workflows/flutter-build.yml
+    with:
+      os: windows-2022
+      target: x86_64-pc-windows-msvc
+      flutter-version: 3.22.3
+    secrets: inherit
